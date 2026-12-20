@@ -283,8 +283,8 @@ async function getWordSuggestions(rawWord, mode = "tanglish") {
         const json = await res.json();
         const candidates =
           Array.isArray(json) &&
-          json[0] === "SUCCESS" &&
-          Array.isArray(json[1]?.[0]?.[1])
+            json[0] === "SUCCESS" &&
+            Array.isArray(json[1]?.[0]?.[1])
             ? json[1][0][1]
             : [];
         for (const ta of candidates) {
@@ -302,9 +302,15 @@ async function getWordSuggestions(rawWord, mode = "tanglish") {
       if (tw.startsWith(word) && !seen.has(tw)) {
         seen.add(tw);
         results.push({ value: tw, label: tw, hint: "Tanglish" });
-        if (results.length >= 7) break;
+        if (results.length >= 6) break;
       }
     }
+  }
+
+  // Always include the exact typed word so the user can keep/select it directly
+  const rawTyped = (rawWord || "").trim();
+  if (rawTyped && !seen.has(rawTyped.toLowerCase())) {
+    results.push({ value: rawTyped, label: rawTyped, hint: "Keep" });
   }
 
   if (suggestionCache.size >= 300) {

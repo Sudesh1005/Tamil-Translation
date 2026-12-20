@@ -382,9 +382,15 @@ async function getWordSuggestions(rawWord, mode = "tanglish") {
       if (tw.startsWith(word) && !seen.has(tw)) {
         seen.add(tw);
         results.push({ value: tw, label: tw, hint: "Tanglish" });
-        if (results.length >= 7) break;
+        if (results.length >= 6) break;
       }
     }
+  }
+
+  // Always include the exact typed word so the user can keep/select it directly
+  const rawTyped = (rawWord || "").trim();
+  if (rawTyped && !seen.has(rawTyped.toLowerCase())) {
+    results.push({ value: rawTyped, label: rawTyped, hint: "Keep" });
   }
 
   if (suggestionCache.size >= 250) {
@@ -686,5 +692,5 @@ installBtn.addEventListener("click", async () => {
 });
 
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js").catch(() => {});
+  navigator.serviceWorker.register("./sw.js").catch(() => { });
 }
