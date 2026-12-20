@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#10b981" />
+  <title>Tamil Chat Translator</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      min-height: 100dvh;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
+    .app {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 20px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .title {
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .subtitle {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .install-btn {
+      display: none;
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border: 1px solid #10b981;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mode-pills {
+      display: flex;
+      gap: 8px;
+    }
+    .pill {
+      flex: 1;
+      padding: 9px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 10px;
+      background: #0f172a;
+      color: #94a3b8;
+      border: 1px solid #334155;
+      cursor: pointer;
+      text-align: center;
+    }
+    .pill.active {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border-color: #10b981;
+    }
+    .input-wrap {
+      position: relative;
+    }
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      color: #f8fafc;
+      padding: 12px;
+      font-size: 15px;
+      line-height: 1.45;
+      resize: vertical;
+      outline: none;
+    }
+    textarea:focus {
+      border-color: #10b981;
+    }
+    .sug-list {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: calc(100% + 4px);
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+      z-index: 30;
+      overflow: hidden;
+    }
+    .sug-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      font-size: 14px;
+      color: #e2e8f0;
+      cursor: pointer;
+    }
+    .sug-item + .sug-item {
+      border-top: 1px solid #1e293b;
+    }
+    .sug-item:hover,
+    .sug-item.active {
+      background: rgba(16, 185, 129, 0.2);
+      color: #ffffff;
+    }
+    .sug-num {
+      color: #94a3b8;
+      font-size: 12px;
+      margin-right: 8px;
+    }
+    .sug-hint {
+      font-size: 11px;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.14);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+    }
+    .btn-primary {
+      flex: 1;
+      background: #10b981;
+      color: #052e16;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+    .btn-secondary {
+      background: #334155;
+      color: #e2e8f0;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .result-box {
+      display: none;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .result-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+    .tamil-preview {
+      font-size: 14px;
+      color: #a7f3d0;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #1e293b;
+      word-break: break-word;
+    }
+    .output-text {
+      font-size: 16px;
+      color: #ffffff;
+      font-weight: 600;
+      line-height: 1.5;
+      margin-bottom: 12px;
+      word-break: break-word;
+    }
+    .error-msg {
+      display: none;
+      color: #fca5a5;
+      font-size: 13px;
+    }
+    .tip {
+      font-size: 12px;
+      color: #64748b;
+      text-align: center;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">த</div>
+        <div>
+          <div class="title">Tamil Chat Translator</div>
+          <div class="subtitle">Mobile Tanglish ↔ English &amp; Tamil</div>
+        </div>
+      </div>
+      <button class="install-btn" id="install-btn">+ Install App</button>
+    </header>
+
+    <section class="card">
+      <div class="mode-pills">
+        <button class="pill active" data-mode="tanglish">Tanglish → En</button>
+        <button class="pill" data-mode="english">English → Ta</button>
+      </div>
+
+      <div class="input-wrap">
+        <textarea
+          id="chat-input"
+          placeholder='Type Tanglish or paste English... e.g. "naan office la irukken, apparam call panren"'
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+        ></textarea>
+        <div class="sug-list" id="sug-list"></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-primary" id="translate-btn">Translate</button>
+        <button class="btn-secondary" id="paste-btn">📋 Paste</button>
+        <button class="btn-secondary" id="clear-btn">Clear</button>
+      </div>
+
+      <div class="error-msg" id="error-msg"></div>
+
+      <div class="result-box" id="result-box">
+        <div id="preview-wrap">
+          <div class="result-label">Tamil Preview</div>
+          <div class="tamil-preview" id="tamil-preview"></div>
+        </div>
+        <div class="result-label" id="output-label">English Reply</div>
+        <div class="output-text" id="output-text"></div>
+        <div class="btn-row">
+          <button class="btn-primary" id="copy-btn">📋 Copy Result</button>
+          <button class="btn-secondary" id="listen-btn">🔊 Listen</button>
+        </div>
+      </div>
+    </section>
+
+    <p class="tip">
+      Tip: On Android, you can also <strong>Share</strong> any WhatsApp/Facebook text directly to this app, or tap <strong>Add to Home screen</strong> in Chrome.
+    </p>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>

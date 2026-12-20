@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Tamil Chat Translator (English ↔ Tamil / Tanglish)",
+  "version": "1.0.0",
+  "description": "Hover or select English messages on WhatsApp Web, Facebook, or any site to see Tamil & Tanglish meanings, plus a Tanglish/Tamil to English reply helper.",
+  "permissions": [
+    "storage",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "https://translate.googleapis.com/*",
+    "https://inputtools.google.com/*",
+    "https://api.dictionaryapi.dev/*",
+    "https://api.datamuse.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Tamil Chat Translator",
+    "default_icon": {
+      "16": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+    }
+  },
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}
